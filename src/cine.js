@@ -1,5 +1,5 @@
 // Cinemáticas: pequeños decorados 3D con cámara, actores y subtítulos
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { person, pose, simple, building, tree, cloud, env, GLASS } from './models.js';
 import { Stage } from './engine.js';
 import { sfx, music } from './audio.js';

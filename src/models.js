@@ -1,5 +1,5 @@
 // Modelos 3D construidos por código. Todo es original: cajas redondeadas, conos y cristales.
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { RoundedBoxGeometry } from '../vendor/RoundedBoxGeometry.js';
 import { mergeGeometries } from '../vendor/BufferGeometryUtils.js';
 

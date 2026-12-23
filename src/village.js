@@ -1,5 +1,5 @@
 // La aldea: construir, recoger, y la vida de sus vecinos
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { BLD, CHARS, RI, svgURI, eraOf } from './data.js';
 import { building, scaffold, person, pose, simple, cloud, MAT } from './models.js';
 import { Stage, view } from './engine.js';

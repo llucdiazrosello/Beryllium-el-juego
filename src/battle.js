@@ -1,5 +1,5 @@
 // Batallas: despliega el equipo tocando el suelo
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { UNITS, HEROES, BATTLES } from './data.js';
 import { enemy, person, pose, simple, rnd } from './models.js';
 import { Stage, view } from './engine.js';

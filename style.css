@@ -8,7 +8,7 @@ body{font:700 16px/1.35 Nun,system-ui,sans-serif;color:var(--ink)}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 [hidden]{display:none!important}h1,h2,h3,.btn,#nav span,.no,#big{font-family:Lilita,Nun,sans-serif;font-weight:400;line-height:1.08}svg{display:block}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-#load{position:fixed;inset:0;display:grid;place-content:center;gap:8px;text-align:center;background:var(--deep);color:var(--bone);z-index:90}#load b{font:400 44px Lilita,sans-serif}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:8px;text-align:center;background:var(--deep);color:var(--bone);z-index:90}#load{padding:24px}#load small{font-size:17px}#load b{font:400 44px Lilita,sans-serif}
 /* marcadores */
 #hud,#works,#bhud,#placebar{display:none}[data-mode=village] #hud,[data-mode=village] #works{display:block}[data-mode=battle] #bhud{display:block}.placing #bot,.placing #side{visibility:hidden}.placing #placebar{display:flex!important}
 #res{position:fixed;top:calc(8px + var(--st));left:10px;right:10px;display:flex;gap:7px;pointer-events:none;max-width:560px}

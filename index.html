@@ -10,7 +10,6 @@
 <meta property="og:title" content="Beryllium: el juego"><meta property="og:description" content="Un juego basado en la novela de Artur Díaz Carandell."><meta property="og:image" content="icon-512.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body data-mode="load">
 <canvas id="c"></canvas>
@@ -34,6 +33,15 @@
 <div id="dedica" hidden><div><small>Para</small><h2>Artur Díaz Carandell</h2><p>Tú escribiste a Brand, a Laura y a Mont. Yo solo les he puesto una aldea para que puedas ir a verlos cuando quieras.</p><p>Gracias por enseñarme que con imaginación se puede construir cualquier cosa.</p><b>Te quiero, papá. Feliz Navidad.</b><em>Lluc · 2026</em><button class="btn red" id="dclose">Volver a la aldea</button></div></div>
 <div id="title"><div><h1>Beryllium</h1><p>El juego</p></div><footer><button class="btn red" id="play">Jugar</button><small>Basado en la novela de<br><b>Artur Díaz Carandell</b></small></footer></div>
 <noscript>Activa JavaScript para jugar.</noscript>
+<script>
+// Si algo impide arrancar, se dice en vez de quedarse cargando
+(function () {
+  function msg(t) { var l = document.getElementById('load'); if (l && !l.hidden) l.querySelector('small').textContent = t; }
+  if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) { this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
+  addEventListener('error', function (e) { msg(/webgl/i.test(e.message || '') ? 'Este navegador no puede mostrar 3D. Abre el enlace en Safari o Chrome.' : 'No ha podido cargar. Cierra la página y vuelve a abrirla.'); }, true);
+  setTimeout(function () { msg('Está tardando. Comprueba la conexión o abre el enlace en Safari o Chrome.'); }, 20000);
+})();
+</script>
 <script type="module" src="src/main.js"></script>
 </body>
 </html>

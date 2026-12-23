@@ -1,5 +1,5 @@
 // Motor: render, cámara, partículas y reloj
-import * as T from 'three';
+import * as T from '../vendor/three.module.min.js';
 import { BIO, env } from './models.js';
 
 export const canvas = document.getElementById('c');
