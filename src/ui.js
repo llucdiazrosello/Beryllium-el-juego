@@ -166,7 +166,7 @@ export class UI {
   chapter() { // la ilustración a pantalla completa, con el texto encima; al tocarla se ve entera
     const i = st.S.ch, c = CH[i], P = this.card({ cls: ART.has(i) ? 'il' : '', top: `<div class="no">Capítulo ${i}</div>`, h: c.n, p: c.t, x: `<ul>${st.goals().map(g => `<li>${st.gname(g)}</li>`).join('')}</ul>`, b: 'Vamos' }); if (ART.has(i)) this.paint(i); if (ART.has(i + 1)) new Image().src = art(i + 1); return P;
   }
-  paint(i) { const C = $('card'), im = document.createElement('img'), box = C.firstElementChild; im.className = 'illu'; im.alt = ''; im.onload = () => im.classList.add('ok'); im.onerror = () => { im.remove(); box.classList.remove('il'); }; im.src = art(i); C.prepend(im); im.onclick = () => box.classList.toggle('peek'); }
+  paint(i) { const C = $('card'), im = document.createElement('img'), box = C.firstElementChild; im.className = 'illu'; im.alt = ''; im.onload = () => im.classList.add('ok'); im.onerror = () => { im.remove(); box.classList.remove('il'); }; im.src = art(i); C.prepend(im); im.onclick = box.onclick = e => { if (!e.target.closest('.btn')) box.classList.toggle('peek'); }; }
   look(i) { const C = $('card'); C.innerHTML = `<div class="cd il see"><h2>${CH[i].n}</h2><button class="btn red" id="cok">Cerrar</button></div>`; C.className = 'in'; this.paint(i); $('cok').onclick = () => { sfx('tap'); C.className = ''; }; }
   eraUp(l) { this.app.eraUp(l); }
   // el botón "Ir" lleva a lo que toca
