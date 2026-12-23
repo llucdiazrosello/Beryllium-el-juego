@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Beryllium: el juego</title>
-<meta name="claude:search" content="Juego 3D para móvil basado en la novela Beryllium. Construyes una aldea alrededor de un quirófano, recoges sangre, chips y berilo rojo, cuidas de los vecinos y libras batallas a lo largo de 30 capítulos con cinemáticas. Estrategia y gestión en vista isométrica, al estilo de los juegos de aldeas y los simuladores de vida.">
+<meta name="claude:search" content="Juego 3D para móvil basado en la novela Beryllium. Construyes una aldea alrededor de un quirófano, recoges sangre, saber y berilo rojo, cuidas de los vecinos y libras batallas a lo largo de 30 capítulos con cinemáticas. Estrategia y gestión en vista isométrica, al estilo de los juegos de aldeas y los simuladores de vida.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="description" content="Un juego basado en la novela Beryllium, de Artur Díaz Carandell.">
 <meta name="theme-color" content="#3a1024"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Beryllium">
@@ -13,16 +13,20 @@
 </head>
 <body data-mode="load">
 <canvas id="c"></canvas>
-<div id="load"><b>Beryllium</b><small>Preparando la aldea…</small></div>
+<div id="load"><b>Beryllium</b><small>Preparando la aldea…</small><i><u id="lb"></u></i></div>
 
 <div id="hud">
   <div id="res"><div class="r" id="r-sangre"></div><div class="r" id="r-chips"></div><div class="r" id="r-berilo"></div><div class="r" id="r-almas"></div></div>
-  <div id="side"><button id="moodb" aria-label="Ánimo de la aldea"></button><button id="bmus" class="rb"></button></div>
-  <div id="bot"><button id="quest"></button><div id="nav"><button id="bbook"></button><button id="braid"></button><button id="bshop"></button></div></div>
+  <div id="side"><button id="moodb" aria-label="Ánimo de la aldea"></button><button id="bmus" class="rb"></button><button id="zin" class="rb zm" aria-label="Acercar"></button><button id="zout" class="rb zm" aria-label="Alejar"></button></div>
+  <div id="bot"><button id="next"></button><button id="quest"></button><div id="nav"><button id="bbook"></button><button id="bjobs"></button><button id="bshop"></button><button id="bteam"></button><button id="braid"></button></div></div>
+  <div id="rhud" hidden><b id="rtx"></b><span id="rn"></span></div>
 </div>
 <div id="works"></div>
 <div id="placebar"><button id="pno" class="rb" aria-label="Cancelar"></button><b id="ptxt"></b><button id="pok" class="rb ok" aria-label="Colocar"></button></div>
 <div id="bhud"><div id="btop"><b id="bname"></b><span id="btime"></span><div id="bst2"></div></div><button id="bquit">Retirarse</button><div id="ubar"></div></div>
+<div id="map" hidden></div>
+<div id="dhud" hidden><div id="dfo" class="dp2"></div><div id="dme" class="dp2"></div><div id="dbot"><p id="dmsg"></p><div id="dteam"></div><div id="dmoves"></div></div></div>
+<div id="dpulse" hidden><i></i><u id="dpr"></u><b id="dptx"></b></div>
 <div id="scrim"></div><section id="sheet" aria-live="polite"></section>
 <div id="mini" hidden></div>
 <div id="card"></div><div id="fly"></div><div id="toast" role="status"></div>

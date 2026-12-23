@@ -12,15 +12,15 @@ export function resize() { view.w = innerWidth; view.h = innerHeight; R.setPixel
 export function quality(down) { if (down && pr > 1) { pr = Math.max(1, pr - .35); resize(); } }
 addEventListener('resize', resize);
 
-export function makeCam(fov = 26, near = 5) { const c = new T.PerspectiveCamera(fov, view.w / view.h, near, 220); cams.add(c); return c; }
+export function makeCam(fov = 26, near = 5) { const c = new T.PerspectiveCamera(fov, view.w / view.h, near, 260); cams.add(c); return c; }
 
 export class Stage {
-  constructor(bio, half = 12, o = {}) {
+  constructor(bio, half = 18, o = {}) {
     this.scene = new T.Scene(); this.bi = { ...BIO[bio], ...o }; const b = this.bi;
-    this.scene.background = new T.Color(b.sky); this.scene.fog = new T.Fog(b.sky, o.fog?.[0] ?? 58, o.fog?.[1] ?? 115);
+    this.scene.background = new T.Color(b.sky); this.scene.fog = new T.Fog(b.sky, o.fog?.[0] ?? 78, o.fog?.[1] ?? 150);
     this.hemi = new T.HemisphereLight(...b.hemi); this.scene.add(this.hemi);
     this.sun = new T.DirectionalLight(b.sun, b.si); this.sun.castShadow = true; this.sun.shadow.mapSize.set(2048, 2048); this.sun.shadow.normalBias = .05; this.sun.shadow.bias = -.0004;
-    const k = o.sh ?? 15; Object.assign(this.sun.shadow.camera, { left: -k, right: k, top: k, bottom: -k, near: 1, far: 70 });
+    const k = o.sh ?? 17; Object.assign(this.sun.shadow.camera, { left: -k, right: k, top: k, bottom: -k, near: 1, far: 80 });
     this.sun.position.set(-9, 19, 11); this.scene.add(this.sun, this.sun.target);
     if (!o.noenv) { this.env = env(bio, half, o.seed); this.scene.add(this.env); }
     this.cam = makeCam(26, o.near); this.tx = 0; this.tz = 0; this.ty = 0; this.dist = 44; this.shake = 0; this.go = null;
@@ -30,14 +30,14 @@ export class Stage {
     if (this.go) { const g = this.go; g.t += dt; const k = Math.min(1, g.t / g.d), e = 1 - (1 - k) ** 3; this.tx = g.x0 + (g.x - g.x0) * e; this.tz = g.z0 + (g.z - g.z0) * e; this.dist = g.k0 + (g.k - g.k0) * e; if (k >= 1) this.go = null; }
     const s = this.shake; this.shake = Math.max(0, s - dt * 1.6); const d = this.dist, q = s * s * .8;
     this.cam.position.set(this.tx + d * .5525 + (Math.random() - .5) * q, d * .624 + (Math.random() - .5) * q, this.tz + d * .5525);
-    this.cam.lookAt(this.tx, 0, this.tz); this.cam.updateMatrixWorld();
+    this.cam.lookAt(this.tx, 0, this.tz); this.cam.updateMatrixWorld(); const q2 = Math.round(this.tx * 2) / 2, q3 = Math.round(this.tz * 2) / 2; this.sun.position.set(q2 - 10, 22, q3 + 12); this.sun.target.position.set(q2, 0, q3);
   }
   fly(x, z, k = this.dist, d = .7) { this.go = { t: 0, d, x, z, k, x0: this.tx, z0: this.tz, k0: this.dist }; }
   render() { R.render(this.scene, this.cam); }
   ground(px, py) { ray.setFromCamera(v2.set(px / view.w * 2 - 1, 1 - py / view.h * 2), this.cam); const o = ray.ray.origin, d = ray.ray.direction, t = -o.y / d.y; return { x: o.x + d.x * t, z: o.z + d.z * t }; }
   rayAt(px, py) { ray.setFromCamera(v2.set(px / view.w * 2 - 1, 1 - py / view.h * 2), this.cam); return ray.ray; }
   screen(x, y, z) { v3.set(x, y, z).project(this.cam); return { x: (v3.x + 1) / 2 * view.w, y: (1 - v3.y) / 2 * view.h, on: v3.z < 1 }; }
-  free() { cams.delete(this.cam); this.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); }); this.sun.shadow.map?.dispose(); }
+  free() { cams.delete(this.cam); this.scene.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); }); this.sun.shadow.map?.dispose(); }
 }
 const ray = new T.Raycaster(), v2 = new T.Vector2(), v3 = new T.Vector3();
 
@@ -57,14 +57,14 @@ class Fx {
 
 // Retratos y miniaturas
 const thumbs = {};
-export function thumb(key, make, o = {}) {
-  if (thumbs[key]) return thumbs[key];
-  const s = new T.Scene(); s.add(new T.HemisphereLight(0xffffff, 0xb8a090, 2)); const d = new T.DirectionalLight(0xfff0dd, 2.4); d.position.set(-4, 7, 8); s.add(d);
-  const m = make(); s.add(m); const c = new T.PerspectiveCamera(24, 1, .1, 60);
-  if (o.face) { c.position.set(.7, 1.12, 3.1); c.lookAt(0, .86, 0); const k = m.userData.sc; m.scale.setScalar(1); } else { const k = (o.size || 3) * 2.05; c.position.set(k * .6, k * .58, k * .85); c.lookAt(0, o.y ?? .75, 0); }
-  const N = 200, was = R.getPixelRatio(); const rt = new T.WebGLRenderTarget(N, N, { samples: 4, colorSpace: T.SRGBColorSpace }); R.setRenderTarget(rt); R.setClearColor(0, 0); R.clear(); R.render(s, c);
+export async function thumb(key, make, o = {}) {
+  if (thumbs[key]) return thumbs[key]; const m = make(); await m.userData.ready; if (thumbs[key]) return thumbs[key];
+  const s = new T.Scene(); s.add(new T.HemisphereLight(0xffffff, 0xe0d0c0, 2.1)); const d = new T.DirectionalLight(0xfff0dd, 1.7); d.position.set(-4, 7, 8); s.add(d);
+  s.add(m); if (!o.face) m.rotation.y = 0; m.updateMatrixWorld(true); const c = new T.PerspectiveCamera(24, 1, .1, 60);
+  if (o.face) { c.position.set(.62, 1.16, 2.5); c.lookAt(0, .92, 0); const k = m.userData.sc; m.scale.setScalar(1); } else { const k = (o.size || 3) * 2.05; c.position.set(k * .6, k * .58, k * .85); c.lookAt(0, o.y ?? .75, 0); }
+  const N = o.px || 200; const rt = new T.WebGLRenderTarget(N, N, { samples: 4, colorSpace: T.SRGBColorSpace }); R.setRenderTarget(rt); R.setClearColor(0, 0); R.clear(); R.render(s, c);
   const px = new Uint8Array(N * N * 4); R.readRenderTargetPixels(rt, 0, 0, N, N, px); R.setRenderTarget(null); rt.dispose();
   const cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d'), im = x.createImageData(N, N);
   for (let y = 0; y < N; y++) im.data.set(px.subarray((N - 1 - y) * N * 4, (N - y) * N * 4), y * N * 4);
-  x.putImageData(im, 0, 0); m.traverse(q => q.geometry?.dispose()); return thumbs[key] = cv.toDataURL();
+  x.putImageData(im, 0, 0); return thumbs[key] = cv.toDataURL();
 }

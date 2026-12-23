@@ -2,7 +2,7 @@
 
 export const RES = {
   sangre: { n: 'Sangre', c: '#e8243f' },
-  chips: { n: 'Chips', c: '#2fb6a3' },
+  chips: { n: 'Saber', c: '#2f9fc4' },
   berilo: { n: 'Berilo rojo', c: '#ff2e63' },
   almas: { n: 'Almas', c: '#8fd6ff' },
 };
@@ -19,27 +19,29 @@ export const ERAS = [
 
 // cost: [sangre, chips] del nivel 1 · g: factor por nivel · ch: capítulo en que se desbloquea
 export const BLD = {
-  quirofano: { n: 'Quirófano', s: 4, max: 1, d: 'El corazón de la aldea. Al subirlo de nivel, la historia avanza y todo a su alrededor cambia.', ch: 1 },
-  banco: { n: 'Banco de sangre', s: 3, max: 3, cost: [0, 60], g: 2.15, ch: 1, prod: 'sangre', d: 'Produce sangre. Roja, viva, oxigenada.' },
-  taller: { n: 'Taller de chips', s: 3, max: 3, cost: [60, 0], g: 2.15, ch: 2, prod: 'chips', d: 'Fabrica los chips que alimentan la Z4.' },
-  biblio: { n: 'Biblioteca del abuelo', s: 3, max: 1, cost: [120, 120], g: 2.1, ch: 3, d: 'Tener cultura es saber dónde buscar. Cada nivel suma un 8 % a toda la producción.' },
-  parque: { n: 'Rincón de Central Park', s: 3, max: 1, cost: [150, 100], g: 2.0, ch: 5, mood: 'alegria', d: 'Un banco, una bici y olor a hojas secas. Aquí se alegra la gente.' },
-  planta2: { n: 'Planta −2', s: 3, max: 1, cost: [250, 250], g: 2.2, ch: 6, d: 'Pasillos de azulejo blanco. Guarda más sangre y más chips.' },
-  z4: { n: 'La Z4', s: 3, max: 1, cost: [400, 500], g: 2.3, ch: 8, d: 'Conserva las almas de los pacientes. Cada nivel abre más escaños en el Parlamento.' },
-  muelle: { n: 'Muelle de William', s: 3, max: 1, cost: [500, 300], g: 2.0, ch: 10, d: 'Un velero de ocho metros y un pirata al timón. Desde aquí se sale a la batalla.' },
-  roger: { n: 'Despacho de Roger', s: 3, max: 1, cost: [500, 700], g: 2.1, ch: 12, prod: 'berilo', d: 'Lupa, malaquita y un cigarrillo imaginario. Encuentra un poco de berilo.' },
-  pinky: { n: 'Pizza Pinky', s: 3, max: 1, cost: [700, 700], g: 2.0, ch: 13, mood: 'comida', d: 'La pizzería de los amigos. Aquí se quita el hambre.' },
-  resi: { n: 'Residencia', s: 3, max: 2, cost: [800, 900], g: 2.0, ch: 14, mood: 'descanso', d: 'Camas para dormir tras la guardia. Cada nivel suma 4 plazas a tu equipo de batalla.' },
-  musica: { n: 'Rincón de Mont', s: 3, max: 1, cost: [1200, 1200], g: 1.9, ch: 16, mood: 'alegria', d: 'Casetes grabados de la radio. Tócalo para cambiar la música.' },
-  imagine: { n: 'Strawberry Fields', s: 3, max: 1, cost: [1500, 1500], g: 1.9, ch: 17, mood: 'alegria', d: 'El mosaico de Central Park. Sube el ánimo de toda la aldea.' },
-  mina: { n: 'Mina de Taylor Creek', s: 3, max: 1, cost: [3000, 3000], g: 1.8, ch: 24, prod: 'berilo', d: 'Dicen que se agotó. Nadie buscó en la otra dirección.' },
+  quirofano: { n: 'Quirófano', s: 4, max: 1, d: 'El corazón de la aldea. Cada nivel te lleva a una aldea nueva.', ch: 1 },
+  banco: { n: 'Banco de sangre', s: 3, max: 3, cost: [0, 60], g: 2.7, ch: 1, prod: 'sangre', d: 'Produce sangre. Roja, viva, oxigenada.' },
+  taller: { n: 'Aula de anatomía', s: 3, max: 3, cost: [60, 0], g: 2.7, ch: 2, prod: 'chips', d: 'Mercy da clase con un cerebro en un frasco. Produce saber.' },
+  biblio: { n: 'Biblioteca del abuelo', s: 3, max: 1, cost: [350, 350], g: 2.6, ch: 3, d: 'Tener cultura es saber dónde buscar. Cada nivel suma un 8 % a toda la producción.' },
+  estacion: { n: 'Estación de Roslyn', s: 3, max: 1, cost: [560, 480], g: 2.5, ch: 4, d: 'El tren trae visitantes de todo el mundo. A más nivel, más visitas y mejores premios.' },
+  parque: { n: 'Rincón de Central Park', s: 3, max: 1, cost: [720, 560], g: 2.4, ch: 5, mood: 'alegria', d: 'Un banco, una bici y olor a hojas secas. Aquí se alegra la gente.' },
+  planta2: { n: 'Planta −2', s: 3, max: 1, cost: [1120, 1120], g: 2.5, ch: 6, d: 'Pasillos de azulejo blanco. Guarda más sangre y más saber.' },
+  torre: { n: 'Torre de vigía', s: 3, max: 4, cost: [1440, 1120], g: 2.5, ch: 8, d: 'Dispara a quien venga a robar. Sin torres, los asaltos salen caros.' },
+  z4: { n: 'La Z4', s: 3, max: 1, cost: [2400, 2880], g: 2.4, ch: 8, d: 'Conserva las almas de los pacientes. Cada nivel abre más escaños en el Parlamento.' },
+  muelle: { n: 'Muelle de William', s: 3, max: 1, cost: [4800, 3520], g: 2.2, ch: 10, d: 'Un velero de ocho metros y un pirata al timón. Cada nivel suma 3 plazas de tropa y un 5 % de botín.' },
+  roger: { n: 'Despacho de Roger', s: 3, max: 1, cost: [5600, 7200], g: 2.2, ch: 12, prod: 'berilo', d: 'Lupa, malaquita y un cigarrillo imaginario. Encuentra un poco de berilo.' },
+  pinky: { n: 'Pizza Pinky', s: 3, max: 1, cost: [7200, 7200], g: 2.1, ch: 13, mood: 'comida', d: 'La pizzería de los amigos. Aquí se quita el hambre.' },
+  resi: { n: 'Residencia', s: 3, max: 2, cost: [8000, 8800], g: 2.1, ch: 14, mood: 'descanso', d: 'Camas para dormir tras la guardia. Cada nivel suma 4 plazas de tropa.' },
+  musica: { n: 'Rincón de Mont', s: 3, max: 1, cost: [12800, 12800], g: 1.9, ch: 16, mood: 'alegria', d: 'Casetes grabados de la radio. Tócalo para cambiar la música.' },
+  imagine: { n: 'Strawberry Fields', s: 3, max: 1, cost: [14400, 14400], g: 1.9, ch: 17, mood: 'alegria', d: 'El mosaico de Central Park. Sube el ánimo de toda la aldea.' },
+  mina: { n: 'Mina de Taylor Creek', s: 3, max: 1, cost: [28800, 28800], g: 1.7, ch: 24, prod: 'berilo', d: 'Dicen que se agotó. Nadie buscó en la otra dirección.' },
 };
 
-export const RATE = { sangre: [0, 150, 260, 420, 650, 950, 1400], chips: [0, 150, 260, 420, 650, 950, 1400], berilo: [0, 2, 3, 4, 6, 8, 11] };
-export const BTIME = [0, 4, 10, 18, 28, 40, 55];
-export const QCOST = [0, 0, 500, 1500, 4000, 9500, 18000], QGEM = [0, 0, 0, 0, 10, 25, 50];
-export const QTIME = [0, 0, 12, 20, 30, 40, 50];
-export const BASECAP = 1500, CAP2 = [0, 3500, 8000, 14000, 24000, 40000, 60000];
+export const RATE = { sangre: [0, 150, 300, 560, 980, 1650, 2600], chips: [0, 150, 300, 560, 980, 1650, 2600], berilo: [0, 1, 1.6, 2.3, 3.2, 4.2, 5.5] };
+export const BTIME = [0, 6, 45, 160, 400, 800, 1300];
+export const QCOST = [0, 0, 2300, 10500, 30000, 55000, 100000], QGEM = [0, 0, 0, 10, 30, 60, 100];
+export const QTIME = [0, 0, 90, 300, 700, 1300, 2000];
+export const BASECAP = 2500, CAP2 = [0, 8000, 20000, 45000, 85000, 130000, 200000];
 
 export const CHARS = {
   brand: { n: 'Brand', from: 1, look: 'brandkid', d: 'Siente, oye y ve treinta veces más que los demás.', q: ['¿Y la sangre?', 'Ese autobús llega en un minuto. Lo oigo.', 'Qué bien se lo debió pasar tocando el piano.', 'Hoy el aire sabe a nitrógeno.', 'No la saborees, no la saborees…', 'Odio las nubes bajas.'] },
@@ -62,7 +64,7 @@ export const TECH = [
   { id: 'marinero', n: 'El marinero', d: 'Puestas de sol y delfines. +30 % de botín en batalla.', z: 1, c: 2 },
   { id: 'policia', n: 'El policía', d: 'Patrulla tu memoria. +20 % de vida del equipo.', z: 1, c: 3 },
   { id: 'nora', n: 'La actriz', d: 'Talento para ser muchas personas. +6 plazas de equipo.', z: 2, c: 4 },
-  { id: 'tesla', n: 'El inventor', d: 'Da de comer a las palomas. +25 % de chips.', z: 2, c: 5 },
+  { id: 'tesla', n: 'El inventor', d: 'Da de comer a las palomas. +25 % de saber.', z: 2, c: 5 },
   { id: 'barbero', n: 'El barbero cirujano', d: 'Siglos de oficio. +25 % de sangre.', z: 3, c: 6 },
   { id: 'darwin', n: 'El naturalista', d: 'A bordo del Beagle. +20 % de daño del equipo.', z: 3, c: 7 },
   { id: 'anatomista', n: 'El anatomista', d: 'Conoce cada surco. Pulso más firme en las cirugías.', z: 4, c: 8 },
@@ -75,59 +77,46 @@ export const UNITS = {
   pirata: { n: 'Pirata', c: 45, s: 3, hp: 110, dps: 30, sp: 1.8, r: 3.2, splash: 1.3, ch: 10, look: 'william', d: 'Lanza botellas que golpean en área.' },
   geologo: { n: 'Geólogo', c: 30, s: 2, hp: 70, dps: 24, sp: 1.8, r: 4.2, ch: 12, look: 'roger', d: 'Tira piedras desde muy lejos.' },
 };
-export const HEROES = {
-  brand: { n: 'Brand', hp: 520, dps: 42, sp: 2.3, r: 1, ch: 1, look: 'brand', ab: 'Sentidos', abd: 'El doble de daño y velocidad durante 6 segundos.' },
-  laura: { n: 'Laura', hp: 400, dps: 34, sp: 2, r: 3.4, ch: 11, look: 'laura', ab: 'Tiempo', abd: 'Detiene las torres durante 5 segundos.' },
-  jose: { n: 'José', hp: 440, dps: 58, sp: 1.9, r: 5, ch: 24, look: 'jose', ab: 'Winchester', abd: 'Un disparo enorme a la torre más cercana.' },
-};
 
-export const BATTLES = {
-  b1: { n: 'Tormenta en la bahía', th: 'nube', lv: 1, env: 1, d: 'Un sábado perfecto para navegar… hasta que bajan las nubes.', tw: 3, loot: [500, 500, 3] },
-  b2: { n: 'La niebla de febrero', th: 'nube', lv: 2, env: 3, d: 'La niebla cubre las calles. Hay que abrirse paso.', tw: 4, loot: [900, 900, 5] },
-  b3: { n: 'The Gold Life', th: 'casino', lv: 4, env: 4, d: 'Alguien ha hecho daño a Mont. Esta noche, la casa pierde.', tw: 6, loot: [3000, 3000, 12] },
-  b4: { n: 'Ícaro', th: 'nube', lv: 5, env: 5, d: 'Hay dos remedios para la misonefia: que se vayan las nubes, o volar por encima.', tw: 6, loot: [3500, 3500, 14] },
-  b5: { n: 'El Parlamento', th: 'parl', lv: 6, env: 6, d: 'Todas las voces hablan a la vez. Hay que llegar al estrado.', tw: 7, loot: [4500, 4500, 18] },
-  b6: { n: 'Las diez mil almas', th: 'cristal', lv: 7, env: 6, d: 'Todo o nada.', tw: 8, loot: [6000, 6000, 25] },
-};
 
 // Objetivos: build, level, collect, mini, battle, mood, op, talk, tech, q
 export const CH = [
   null,
-  { n: 'Sangre y felicidad', t: 'Brand imagina la felicidad como una cascada en el día más caluroso del año. Solo hay algo mejor: que el agua sea roja. Empecemos por ahí.', g: [{ t: 'build', id: 'banco' }, { t: 'collect', r: 'sangre', n: 60 }] },
-  { n: 'El Big Boom', cine: 'boom', t: 'Cuatro de Julio en la bahía. Brand tiene seis años y nunca llegó a ver la cascada de fuego. Al despertar, el mundo suena distinto.', g: [{ t: 'build', id: 'taller' }, { t: 'collect', r: 'chips', n: 60 }] },
-  { n: 'El despertar', t: 'En el sótano hay un frasco. Brand toca lo que guarda y oye música. Mercy irá luego al registro: la donante era pianista.', g: [{ t: 'mini', id: 'piano' }, { t: 'build', id: 'biblio' }] },
-  { n: 'Tripitaka', t: 'Cinco libros sagrados en dos años y, de postre, Darwin. En casa del abuelo los libros no caben en las estanterías.', g: [{ t: 'level', id: 'biblio', n: 2 }, { t: 'level', id: 'banco', n: 2 }] },
-  { n: 'Naomi', t: 'Una bici, un candado y, de pronto, olor a jazmín. «Hola, chico original». El mejor día del instituto.', g: [{ t: 'build', id: 'parque' }, { t: 'talk', id: 'naomi' }, { t: 'q', n: 2 }] },
+  { n: 'Sangre y felicidad', t: 'Brand imagina la felicidad como una cascada en el día más caluroso del año. Solo hay algo mejor: que el agua sea roja. Empecemos por ahí.', g: [{ t: 'build', id: 'banco' }, { t: 'collect', r: 'sangre', n: 200 }] },
+  { n: 'El Big Boom', cine: 'boom', t: 'Cuatro de Julio en la bahía. Brand tiene seis años y nunca llegó a ver la cascada de fuego. Al despertar, el mundo suena distinto.', g: [{ t: 'build', id: 'taller' }, { t: 'collect', r: 'chips', n: 200 }, { t: 'visita', n: 1 }] },
+  { n: 'El despertar', t: 'En el sótano hay un frasco. Brand toca lo que guarda y oye música. Mercy irá luego al registro: la donante era pianista.', g: [{ t: 'mini', id: 'piano' }, { t: 'build', id: 'biblio' }, { t: 'nodo', id: 'bahia' }] },
+  { n: 'Tripitaka', t: 'Cinco libros sagrados en dos años y, de postre, Darwin. En casa del abuelo los libros no caben en las estanterías.', g: [{ t: 'build', id: 'estacion' }, { t: 'level', id: 'banco', n: 2 }, { t: 'nodo', id: 'ajedrez' }] },
+  { n: 'Naomi', t: 'Una bici, un candado y, de pronto, olor a jazmín. «Hola, chico original». El mejor día del instituto.', g: [{ t: 'build', id: 'parque' }, { t: 'talk', id: 'naomi' }, { t: 'nodo', id: 'pista' }, { t: 'q', n: 2 }] },
 
-  { n: 'Bellevue', t: 'Escondido en una mesa con ruedas, Brand entra en el santuario de la medicina. Allí le espera un celador muy alto con auriculares.', g: [{ t: 'talk', id: 'mont' }, { t: 'build', id: 'planta2' }] },
-  { n: 'El 307', t: '4 de noviembre de 1996. En la planta −2 algo hace clic cada dos segundos. Nadie más puede oírlo. Sigue el sonido.', g: [{ t: 'mini', id: 'clic' }], cineOut: '307' },
-  { n: 'Thomas Seidel', t: 'Detrás del cajón hay una cámara que no sale en los planos: libros, polvo, una mesa de caoba y un ordenador que brilla en rojo.', g: [{ t: 'build', id: 'z4' }, { t: 'level', id: 'taller', n: 2 }] },
-  { n: 'Eternidad', t: 'Diez mil nombres en una pantalla y un botón: Übermitteln. ¿Y si la muerte no fuera el final? Primero hay que aprender el oficio.', g: [{ t: 'op', n: 2 }, { t: 'tech', n: 1 }, { t: 'q', n: 3 }] },
+  { n: 'Bellevue', t: 'Escondido en una mesa con ruedas, Brand entra en el santuario de la medicina. Allí le espera un celador muy alto con auriculares.', g: [{ t: 'talk', id: 'mont' }, { t: 'build', id: 'planta2' }, { t: 'nodo', id: 'avenida' }] },
+  { n: 'El 307', t: '4 de noviembre de 1996. En la planta −2 algo hace clic cada dos segundos. Nadie más puede oírlo. Sigue el sonido.', g: [{ t: 'mini', id: 'clic' }, { t: 'nodo', id: 'guardia' }], cineOut: '307' },
+  { n: 'Thomas Seidel', t: 'Detrás del cajón hay una cámara que no sale en los planos: libros, polvo, una mesa de caoba y un ordenador que brilla en rojo.', g: [{ t: 'build', id: 'z4' }, { t: 'build', id: 'torre' }, { t: 'defensa', n: 1 }] },
+  { n: 'Eternidad', t: 'Diez mil nombres en una pantalla y un botón: Übermitteln. ¿Y si la muerte no fuera el final? Primero hay que aprender el oficio.', g: [{ t: 'op', n: 3 }, { t: 'tech', n: 1 }, { t: 'heroe', id: 'brand', n: 10 }, { t: 'q', n: 3 }] },
 
-  { n: 'La vida pirata, la vida mejor', t: 'William tiene dos oficios: médico y pirata. Sábado de noviembre, sol, un velero y unas nubes que nadie ha invitado.', g: [{ t: 'build', id: 'muelle' }, { t: 'battle', id: 'b1' }] },
-  { n: 'Espacio-tiempo', cine: 'laura', t: 'Laura Martinsen sostiene que el tiempo lo inventa el cerebro. El público la escucha con la boca abierta y la lengua fuera.', g: [{ t: 'talk', id: 'laura' }, { t: 'level', id: 'biblio', n: 3 }] },
-  { n: 'Berilo rojo', t: '¡Es bixbita! Roger casi suelta su cigarrillo imaginario. Be₃Al₂(SiO₃)₆: de los minerales más raros del mundo, y la Z4 está llena.', g: [{ t: 'build', id: 'roger' }, { t: 'collect', r: 'berilo', n: 3 }] },
-  { n: 'Pizza Pinky', t: '¡Aceptados los dos! Cerveza, pizza y un brindis de Roger con el candelero. Después, un paseo por Roslyn y un tren que casi se escapa.', g: [{ t: 'build', id: 'pinky' }, { t: 'mood', n: 70 }] },
-  { n: 'Miedo y valor', t: 'Febrero. La niebla borra las calles y Brand ve el miedo ajeno en forma de copos morados. Toca reunir un equipo.', g: [{ t: 'build', id: 'resi' }, { t: 'battle', id: 'b2' }] },
-  { n: 'Vida y muerte', t: 'Otra guardia. Entre tanto paciente, Grace y Anthony: cincuenta y cinco años juntos y una despedida de puntillas. Somos polvo de estrellas.', g: [{ t: 'op', n: 3 }, { t: 'q', n: 4 }] },
+  { n: 'La vida pirata, la vida mejor', t: 'William tiene dos oficios: médico y pirata. Sábado de noviembre, sol, un velero y unas nubes que nadie ha invitado.', g: [{ t: 'build', id: 'muelle' }, { t: 'nodo', id: 'b1' }] },
+  { n: 'Espacio-tiempo', cine: 'laura', t: 'Laura Martinsen sostiene que el tiempo lo inventa el cerebro. El público la escucha con la boca abierta y la lengua fuera.', g: [{ t: 'talk', id: 'laura' }, { t: 'level', id: 'biblio', n: 3 }, { t: 'heroe', id: 'laura', n: 13 }] },
+  { n: 'Berilo rojo', t: '¡Es bixbita! Roger casi suelta su cigarrillo imaginario. Be₃Al₂(SiO₃)₆: de los minerales más raros del mundo, y la Z4 está llena.', g: [{ t: 'build', id: 'roger' }, { t: 'collect', r: 'berilo', n: 5 }, { t: 'nodo', id: 'schultz' }] },
+  { n: 'Pizza Pinky', t: '¡Aceptados los dos! Cerveza, pizza y un brindis de Roger con el candelero. Después, un paseo por Roslyn y un tren que casi se escapa.', g: [{ t: 'build', id: 'pinky' }, { t: 'mood', n: 70 }, { t: 'nodo', id: 'columbia' }] },
+  { n: 'Miedo y valor', t: 'Febrero. La niebla borra las calles y Brand ve el miedo ajeno en forma de copos morados. Toca reunir un equipo.', g: [{ t: 'build', id: 'resi' }, { t: 'nodo', id: 'b2' }] },
+  { n: 'Vida y muerte', t: 'Otra guardia. Entre tanto paciente, Grace y Anthony: cincuenta y cinco años juntos y una despedida de puntillas. Somos polvo de estrellas.', g: [{ t: 'op', n: 4 }, { t: 'defensa', n: 1 }, { t: 'q', n: 4 }] },
 
-  { n: 'Tristeza', t: 'Primer ensayo con la Z4. Funciona a medias. Brand camina horas y termina en Bryant Park, donde Tesla daba de comer a las palomas.', g: [{ t: 'build', id: 'musica' }, { t: 'level', id: 'z4', n: 2 }] },
+  { n: 'Tristeza', t: 'Primer ensayo con la Z4. Funciona a medias. Brand camina horas y termina en Bryant Park, donde Tesla daba de comer a las palomas.', g: [{ t: 'build', id: 'musica' }, { t: 'level', id: 'z4', n: 2 }, { t: 'nodo', id: 'bryant' }] },
   { n: 'Imagine', t: 'Una almendra, un banco de Central Park y un músico cantando a Lennon. Laura pide una promesa. Brand se la da con los dedos cruzados.', g: [{ t: 'build', id: 'imagine' }, { t: 'mood', n: 75 }] },
-  { n: 'Grand Central', t: 'Entre miles de viajeros, uno destaca: Klaus, profesor de filosofía, un cuerpo sin alma. Al otro lado, en la Z4, espera una actriz sin cuerpo.', g: [{ t: 'level', id: 'resi', n: 2 }, { t: 'op', n: 2 }] },
+  { n: 'Grand Central', t: 'Entre miles de viajeros, uno destaca: Klaus, profesor de filosofía, un cuerpo sin alma. Al otro lado, en la Z4, espera una actriz sin cuerpo.', g: [{ t: 'level', id: 'resi', n: 2 }, { t: 'nodo', id: 'central' }] },
   { n: 'Übermitteln', t: 'Suena Wagner en la cámara. Siete sondas de berilo y un botón. Repite la secuencia sin fallar.', g: [{ t: 'mini', id: 'uber' }], cineOut: 'uber' },
-  { n: 'Pasión', t: 'Laura escucha a Bach. Brand sonríe y calla. Por dentro ya no habla una sola voz: empieza a formarse un Parlamento.', g: [{ t: 'tech', n: 3 }, { t: 'level', id: 'musica', n: 2 }] },
-  { n: 'La verdad', cine: 'verdad', t: 'Dos arañas rojas en un escáner. Mercy abre el cajón 208 y cuenta, por fin, lo que pasó en julio del 78.', g: [{ t: 'talk', id: 'mercy' }, { t: 'q', n: 5 }] },
+  { n: 'Pasión', t: 'Laura escucha a Bach. Brand sonríe y calla. Por dentro ya no habla una sola voz: empieza a formarse un Parlamento.', g: [{ t: 'tech', n: 3 }, { t: 'nodo', id: 'empenyos' }] },
+  { n: 'La verdad', cine: 'verdad', t: 'Dos arañas rojas en un escáner. Mercy abre el cajón 208 y cuenta, por fin, lo que pasó en julio del 78.', g: [{ t: 'talk', id: 'mercy' }, { t: 'heroe', id: 'brand', n: 24 }, { t: 'q', n: 5 }] },
 
-  { n: 'Ex calce liberatus', t: 'Mont está en la UCI. No hay tiempo de esperar a nadie. Brand pide el bisturí que le regaló su amigo: el de su primera cirugía.', g: [{ t: 'mini', id: 'mont' }] },
-  { n: 'Venganza', t: 'Un club de apuestas en Chinatown, un rabino que cojea y un disco de rock progresivo. La pasión dulcísima.', g: [{ t: 'battle', id: 'b3' }] },
-  { n: 'Nuevo México', cine: 'nm', t: 'Pinos, tierra blanca y un Winchester. José ofrece un trato: la mitad del berilo a cambio de una cara nueva. Roswell queda cerca.', g: [{ t: 'mini', id: 'mina' }, { t: 'build', id: 'mina' }] },
-  { n: 'Ícaro y sus nubes bajas', t: 'Misonefia: odio a las nubes bajas. Brand diseña alas, imagina una policía aérea y decide despegar.', g: [{ t: 'battle', id: 'b4' }, { t: 'op', n: 2 }] },
-  { n: 'El Presidente', cine: 'presi', t: 'Mercy pronuncia un nombre: Leonard. En el Parlamento de Brand hablan todos a la vez, hasta que alguien golpea con el mazo.', g: [{ t: 'battle', id: 'b5' }, { t: 'q', n: 6 }] },
+  { n: 'Ex calce liberatus', t: 'Mont está en la UCI. No hay tiempo de esperar a nadie. Brand pide el bisturí que le regaló su amigo: el de su primera cirugía.', g: [{ t: 'mini', id: 'mont' }, { t: 'level', id: 'torre', n: 3 }] },
+  { n: 'Venganza', t: 'Un club de apuestas en Chinatown, un rabino que cojea y un disco de rock progresivo. La pasión dulcísima.', g: [{ t: 'nodo', id: 'b3' }] },
+  { n: 'Nuevo México', cine: 'nm', t: 'Pinos, tierra blanca y un Winchester. José ofrece un trato: la mitad del berilo a cambio de una cara nueva. Roswell queda cerca.', g: [{ t: 'mini', id: 'mina' }, { t: 'nodo', id: 'roswell' }, { t: 'nodo', id: 'canyon' }, { t: 'build', id: 'mina' }] },
+  { n: 'Ícaro y sus nubes bajas', t: 'Misonefia: odio a las nubes bajas. Brand diseña alas, imagina una policía aérea y decide despegar.', g: [{ t: 'nodo', id: 'b4' }, { t: 'op', n: 3 }] },
+  { n: 'El Presidente', cine: 'presi', t: 'Mercy pronuncia un nombre: Leonard. En el Parlamento de Brand hablan todos a la vez, hasta que alguien golpea con el mazo.', g: [{ t: 'nodo', id: 'b5' }, { t: 'q', n: 6 }] },
 
-  { n: 'Secuestro', t: 'Un bloody mary poco picante en el Greenwich. Nora anda dando brincos y quiere enamorarse. Brand le pide ayuda, y no para algo bueno.', g: [{ t: 'talk', id: 'nora' }, { t: 'level', id: 'z4', n: 4 }] },
-  { n: 'Primum non nocere', t: 'Ante todo, no hacer daño. Laura abre la puerta de la cámara y para la cirugía. Demuestra que se puede operar de otra manera.', g: [{ t: 'prec', n: 85 }, { t: 'mood', n: 80 }] },
-  { n: 'Todo o nada', t: 'José estrena cara y ojos azules. Brand quiere serlo todo: todas las almas, todas las voces. En sueños, una mujer pelirroja le pide que abra los ojos.', g: [{ t: 'tech', n: 7 }, { t: 'battle', id: 'b6' }] },
-  { n: 'Nacimiento', t: 'Un espejo en el techo, un disco girando y quince piedras rojas. Laura entra en la sala. Esta vez, operáis juntos.', g: [{ t: 'mini', id: 'final' }], cineOut: 'final' },
+  { n: 'Secuestro', t: 'Un bloody mary poco picante en el Greenwich. Nora anda dando brincos y quiere enamorarse. Brand le pide ayuda, y no para algo bueno.', g: [{ t: 'talk', id: 'nora' }, { t: 'nodo', id: 'sotano' }, { t: 'level', id: 'z4', n: 4 }] },
+  { n: 'Primum non nocere', t: 'Ante todo, no hacer daño. Laura abre la puerta de la cámara y para la cirugía. Demuestra que se puede operar de otra manera.', g: [{ t: 'prec', n: 85 }, { t: 'mood', n: 80 }, { t: 'nodo', id: 'cristalina' }] },
+  { n: 'Todo o nada', t: 'José estrena cara y ojos azules. Brand quiere serlo todo: todas las almas, todas las voces. En sueños, una mujer pelirroja le pide que abra los ojos.', g: [{ t: 'tech', n: 7 }, { t: 'nodo', id: 'b6' }, { t: 'nodo', id: 'espejo' }] },
+  { n: 'Nacimiento', t: 'Un espejo en el techo, un disco girando y quince piedras rojas. Laura entra en la sala. Esta vez, operáis juntos.', g: [{ t: 'nodo', id: 'roja' }, { t: 'mini', id: 'final' }], cineOut: 'final' },
 ];
 export const eraOf = c => c <= 5 ? 1 : c <= 9 ? 2 : c <= 15 ? 3 : c <= 21 ? 4 : c <= 26 ? 5 : 6;
 
@@ -135,7 +124,7 @@ export const PATIENTS = ['un taxista del Bronx', 'una pianista con migraña', 'u
 
 const p = {
   gota: '<path d="M32 5C22 20 13 29 13 41a19 19 0 0 0 38 0C51 29 42 20 32 5z" fill="#e8243f" stroke="#5c0716" stroke-width="4"/><path d="M22 40a10 10 0 0 0 8 11" fill="none" stroke="#ff9aa6" stroke-width="5" stroke-linecap="round"/>',
-  chip: '<g stroke="#0d3a36" stroke-width="4" stroke-linecap="round"><path d="M22 6v10M32 6v10M42 6v10M22 48v10M32 48v10M42 48v10M6 22h10M6 32h10M6 42h10M48 22h10M48 32h10M48 42h10"/></g><rect x="13" y="13" width="38" height="38" rx="7" fill="#2fb6a3" stroke="#0d3a36" stroke-width="4"/><rect x="23" y="23" width="18" height="18" rx="4" fill="#ff2e63" stroke="#0d3a36" stroke-width="3"/>',
+  chip: '<path d="M8 17c8-3 16-2 24 3 8-5 16-6 24-3v34c-8-3-16-2-24 3-8-5-16-6-24-3z" fill="#2f9fc4" stroke="#0d2c44" stroke-width="4" stroke-linejoin="round"/><path d="M13 21c6-1 12 0 17 3v24c-5-3-11-4-17-3zM51 21c-6-1-12 0-17 3v24c5-3 11-4 17-3z" fill="#e8f8ff"/><path d="M32 4l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffd05a" stroke="#0d2c44" stroke-width="3" stroke-linejoin="round"/>',
   gema: '<path d="M32 4 54 17v30L32 60 10 47V17z" fill="#ff2e63" stroke="#5c0716" stroke-width="4" stroke-linejoin="round"/><path d="M32 4v18L10 17M32 22l22-5M32 22 18 42l-8 5M32 22l14 20 8 5M18 42h28M32 60 18 42M32 60l14-18" fill="none" stroke="#ffb3c4" stroke-width="2.5" stroke-linejoin="round"/>',
   alma: '<path d="M32 6c13 0 19 10 19 21v28l-7-6-6 7-6-7-6 7-6-7-7 6V27C13 16 19 6 32 6z" fill="#8fd6ff" stroke="#123a55" stroke-width="4" stroke-linejoin="round"/><circle cx="25" cy="27" r="4" fill="#123a55"/><circle cx="39" cy="27" r="4" fill="#123a55"/>',
   bisturi: '<path d="M50 6c4 4 4 8 1 12L36 36l-8-8L43 9c2-3 5-4 7-3z" fill="#eef4f6" stroke="#23343c" stroke-width="4" stroke-linejoin="round"/><path d="M28 28l8 8-20 21c-3 3-7 2-9-1-2-2-2-5 1-8z" fill="#2fb6a3" stroke="#23343c" stroke-width="4" stroke-linejoin="round"/>',
@@ -150,6 +139,17 @@ const p = {
   nota: '<path d="M24 48V14l28-7v34" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><circle cx="17" cy="48" r="8" fill="#fff"/><circle cx="45" cy="41" r="8" fill="#fff"/>',
   mudo: '<path d="M24 48V14l28-7v34" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" opacity=".45"/><path d="m10 10 44 44" stroke="#fff" stroke-width="6" stroke-linecap="round"/>',
   casa: '<path d="M6 32 32 9l26 23" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 32v23h36V32" fill="#fff"/>',
+  reloj: '<circle cx="32" cy="34" r="24" fill="#fff" stroke="#6b4250" stroke-width="6"/><path d="M32 20v15l10 6" fill="none" stroke="#6b4250" stroke-width="6" stroke-linecap="round"/>',
+  trofeo: '<path d="M16 8h32v16c0 12-7 18-16 18s-16-6-16-18z" fill="#ffc545" stroke="#6a3a08" stroke-width="4" stroke-linejoin="round"/><path d="M16 14H6c0 12 5 16 12 17M48 14h10c0 12-5 16-12 17" fill="none" stroke="#e69a26" stroke-width="6"/><path d="M27 42h10v8h9v8H18v-8h9z" fill="#e69a26" stroke="#6a3a08" stroke-width="4" stroke-linejoin="round"/>',
+  regalo: '<rect x="9" y="26" width="46" height="32" rx="5" fill="#e8243f" stroke="#4a0612" stroke-width="4"/><rect x="6" y="18" width="52" height="13" rx="4" fill="#ff5a6e" stroke="#4a0612" stroke-width="4"/><path d="M27 18h10v40H27z" fill="#ffd05a"/><path d="M32 18c-4-12-18-12-15-3 2 4 10 4 15 3zm0 0c4-12 18-12 15-3-2 4-10 4-15 3z" fill="none" stroke="#ffb020" stroke-width="5"/>',
+  saco: '<path d="M22 16c-14 12-18 40-6 44h32c12-4 8-32-6-44z" fill="#d99a4a" stroke="#4a2410" stroke-width="4"/><path d="M20 6c5 3 19 3 24 0l-3 11H23z" fill="#b87630" stroke="#4a2410" stroke-width="4" stroke-linejoin="round"/><path d="M25 38h14M32 31v14" stroke="#fff4e2" stroke-width="5" stroke-linecap="round"/>',
+  mapa: '<path d="M6 14l17-6 18 6 17-6v42l-17 6-18-6-17 6z" fill="#fff" /><path d="M23 8v42M41 14v42" stroke="#c98a2a" stroke-width="4"/>',
+  equipo: '<circle cx="22" cy="20" r="11" fill="#fff"/><path d="M4 54c0-14 8-20 18-20s18 6 18 20z" fill="#fff"/><circle cx="46" cy="24" r="8" fill="#fff"/><path d="M44 54h16c0-12-6-18-15-17" fill="#fff"/>',
+  lista: '<rect x="10" y="8" width="44" height="50" rx="7" fill="#fff"/><path d="M20 22l4 4 7-8M20 40l4 4 7-8M37 23h9M37 41h9" fill="none" stroke="#3f8a2d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+  espada: '<path d="M52 6 26 32l6 6L58 12V6zM22 30l12 12-5 5-4-4-12 13-6-6 13-12-4-4z" fill="#fff"/>',
+  escudo: '<path d="M32 6l22 8v16c0 14-9 23-22 28C19 53 10 44 10 30V14z" fill="#5fb0e0" stroke="#1c4a6a" stroke-width="4" stroke-linejoin="round"/><path d="M32 12l16 6v12c0 10-6 17-16 21z" fill="#a8dcf6"/>',
+  mas: '<path d="M32 12v40M12 32h40" stroke="#fff" stroke-width="11" stroke-linecap="round"/>', menos: '<path d="M12 32h40" stroke="#fff" stroke-width="11" stroke-linecap="round"/>',
+  candado: '<rect x="12" y="28" width="40" height="30" rx="7" fill="#8f7c8a"/><path d="M20 28V20a12 12 0 0 1 24 0v8" fill="none" stroke="#8f7c8a" stroke-width="7"/>',
   parl: '<path d="M8 24 32 8l24 16z" fill="#8fd6ff" stroke="#123a55" stroke-width="4" stroke-linejoin="round"/><path d="M15 28v20M26 28v20M38 28v20M49 28v20" stroke="#8fd6ff" stroke-width="6"/><path d="M8 54h48" stroke="#8fd6ff" stroke-width="7" stroke-linecap="round"/>',
 };
 export const svg = (k, s = '') => `<svg viewBox="0 0 64 64" ${s} aria-hidden="true">${p[k]}</svg>`;
